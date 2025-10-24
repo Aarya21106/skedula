@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Question 5 - Skedula</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #FFE1B7;
+      font-family: 'Segoe UI', sans-serif;
+      padding-top: 100px;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      padding: 16px 24px;
+      background-color: rgba(255,255,255,0.3);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+
+    header img {
+      height: 50px;
+    }
+
+    header h1 {
+      margin-left: 15px;
+      font-size: 2rem;
+      color: #333;
+    }
+
+    .question-container {
+      max-width: 700px;
+      margin: 60px auto;
+      text-align: center;
+    }
+
+    .question {
+      color: #8B4513;
+      font-size: 24px;
+      margin-bottom: 30px;
+    }
+
+    .hour-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      background-color: #8B4513;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 60px;
+      transition: all 0.3s ease;
+    }
+
+    .btn.selected {
+      background-color: white;
+      color: #8B4513;
+      border: 2px solid #8B4513;
+    }
+
+    .finish-btn {
+      background-color: #8B4513;
+      color: white;
+      border: none;
+      padding: 14px 30px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .finish-btn:hover {
+      background-color: #6e3610;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="logo.png" alt="Skedula Logo">
+    <h1>Skedula</h1>
+  </header>
+
+  <div class="question-container">
+    <div class="question">How many hours do you aim to be productive each day?</div>
+
+    <div class="hour-buttons">
+      <!-- Buttons 0 to 12 -->
+      <button class="btn" onclick="selectHour(this)">0</button>
+      <button class="btn" onclick="selectHour(this)">1</button>
+      <button class="btn" onclick="selectHour(this)">2</button>
+      <button class="btn" onclick="selectHour(this)">3</button>
+      <button class="btn" onclick="selectHour(this)">4</button>
+      <button class="btn" onclick="selectHour(this)">5</button>
+      <button class="btn" onclick="selectHour(this)">6</button>
+      <button class="btn" onclick="selectHour(this)">7</button>
+      <button class="btn" onclick="selectHour(this)">8</button>
+      <button class="btn" onclick="selectHour(this)">9</button>
+      <button class="btn" onclick="selectHour(this)">10</button>
+      <button class="btn" onclick="selectHour(this)">11</button>
+      <button class="btn" onclick="selectHour(this)">12</button>
+    </div>
+
+    <button class="finish-btn" onclick="finish()">Finish</button>
+  </div>
+
+  <script>
+    let selectedButton = null;
+
+    function selectHour(button) {
+      if (selectedButton) {
+        selectedButton.classList.remove('selected');
+      }
+      button.classList.add('selected');
+      selectedButton = button;
+    }
+
+    function finish() {
+      if (selectedButton) {
+        const selectedHour = selectedButton.textContent;
+        console.log("User selected:", selectedHour, "hours");
+        // You can store it in localStorage or send to server if needed
+        window.location.href = 'settingup.html';
+      } else {
+        alert("Please select how many hours you aim to be productive.");
+      }
+    }
+  </script>
+
+</body>
+</html>

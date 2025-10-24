@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skedula</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFE1B7;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      padding: 16px 24px;
+      background-color: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      height: 50px;
+      max-width: 100%;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-left: 15px;
+      color: #333;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      h1 {
+        margin-left: 0;
+        margin-top: 10px;
+        font-size: 1.5rem;
+      }
+
+      .logo {
+        height: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- Replace 'logo.png' with your actual logo path -->
+    <img src="logo.png" alt="Skedula Logo" class="logo" />
+    <h1>Skedula</h1>
+  </header>
+
+  <main>
+    <main style="display: flex; justify-content: center; align-items: center; min-height: 80vh;">
+        <div style="text-align: center;">
+          <!-- Character Image (you can replace or allow upload) -->
+          <img src="9273493d-a5ca-4a8c-bf3c-b26eff4e7e1b.png" alt="Character Image" id="characterImg" style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%; margin-bottom: 20px;"/>
+      
+          <!-- Login Button -->
+         <!-- Login Button -->
+<a href="login.html">
+    <button style="background-color: #8B4513; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-size: 16px; margin-bottom: 12px; width: 100%;">
+      Log In
+    </button>
+  </a>
+  <br />
+  
+  <!-- Sign Up Button -->
+  <a href="signup.html">
+    <button style="background-color: #8B4513; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-size: 16px; width: 100%;">
+      Sign Up
+    </button>
+  </a>
+  
+          <br />
+  </main>
+</body>
+</html>

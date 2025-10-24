@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Subject 3 - Chemistry</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #FFE1B7;
+      color: #5E291C;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      background-color: rgba(255,255,255,0.3);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    .logo-title {
+      display: flex;
+      align-items: center;
+    }
+
+    header img {
+      height: 50px;
+      cursor: pointer;
+    }
+
+    header span {
+      font-size: 2rem;
+      margin-left: 15px;
+      font-weight: bold;
+    }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 80px;
+      right: 24px;
+      background-color: white;
+      width: 250px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      z-index: 999;
+      border-radius: 10px;
+    }
+
+    .dropdown a {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
+      text-decoration: none;
+      color: #333;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .dropdown a:hover {
+      background-color: #f2f2f2;
+    }
+
+    .content {
+      padding: 30px;
+    }
+
+    .subject-info {
+      background-color: #FFFBEB;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+
+    .subject-info h2 {
+      margin-bottom: 10px;
+    }
+
+    .resources {
+      background-color: #FFFBEB;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+
+    .resources h3 {
+      margin-bottom: 15px;
+    }
+
+    .resources a {
+      display: block;
+      color: #5E291C;
+      text-decoration: none;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .resources a:hover {
+      color: #FF8C2D;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .buttons button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      background-color: #5E291C;
+      color: #FFE1B7;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .buttons button:hover {
+      background-color: #FF8C2D;
+    }
+
+    .message {
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-top: 20px;
+      color: #5E291C;
+    }
+
+    iframe {
+      width: 100%;
+      height: 300px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo-title">
+      <img src="logo.png" alt="Skedula Logo" onclick="toggleDropdown()" />
+      <span>Skedula</span>
+    </div>
+    <div class="dropdown" id="dropdownMenu">
+      <a href="smartschedule.html">📅 Smart Schedule</a>
+      <a href="todolist.html">📝 To-Do List</a>
+      <a href="timetable.html">📊 Time Table</a>
+      <a href="focusmode.html">⏱️ Focus Mode</a>
+      <a href="user.html">👤 User</a>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <div class="content">
+    <div class="subject-info">
+      <h2>📙 Subject: Chemistry</h2>
+      <p><strong>Topic:</strong> Organic Reactions</p>
+      <p><strong>Difficulty:</strong> 3/5</p>
+      <p><strong>Time:</strong> 10:00 AM - 12:00 PM</p>
+    </div>
+
+    <div class="resources">
+      <h3>📚 Study Resources</h3>
+      <iframe src="https://www.youtube.com/embed/L3qCtpw0zNI" allowfullscreen></iframe>
+      <a href="https://www.youtube.com/watch?v=L3qCtpw0zNI&list=PLoROMvodv4rPLKxIpqMJ4I8P3tT7hdmO1" target="_blank">🔗 Organic Chemistry - IITian Explained</a>
+
+      <iframe src="https://www.youtube.com/embed/CvWhzIXwW1E" allowfullscreen></iframe>
+      <a href="https://www.youtube.com/watch?v=CvWhzIXwW1E&list=PLqjF-px3uk60qBA-_ULKPJ_XSK0ZK63ab" target="_blank">🔗 Unacademy NEET - Organic Reactions</a>
+    </div>
+
+    <div class="buttons">
+      <button onclick="showMessage('hooray')">✅ Completed</button>
+      <button onclick="showMessage('half')">😌 Half Done</button>
+      <button onclick="showMessage('oops')">❌ Not Started Yet</button>
+    </div>
+
+    <div class="message" id="statusMessage"></div>
+  </div>
+
+  <script>
+    function toggleDropdown() {
+      const dropdown = document.getElementById("dropdownMenu");
+      dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+    }
+
+    function showMessage(status) {
+      const msg = document.getElementById("statusMessage");
+      if (status === 'hooray') {
+        msg.innerText = "🎉 Hooray! Complete other works in the schedule to earn a new badge!";
+      } else if (status === 'half') {
+        msg.innerText = "😌 Cool! You've tried your best, try to complete it after a break.";
+      } else {
+        msg.innerText = "😓 Oops, that's bad. Never skip your tasks. Try to complete it budd!";
+      }
+    }
+  </script>
+
+</body>
+</html>

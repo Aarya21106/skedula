@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro Timer | Skedula</title>
+  <link rel="stylesheet" href="focusmode.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo-title">
+      <img src="logo.png" alt="Skedula Logo" onclick="toggleDropdown()">
+      <span>Skedula</span>
+    </div>
+    <div class="dropdown" id="dropdownMenu">
+      <a href="smartschedule.html"><i>📅</i> Smart Schedule</a>
+      <a href="todolist.html"><i>📝</i> To-Do List</a>
+      <a href="focusmode.html"><i>⏱️</i> Focus Mode</a>
+      <a href="user.html"><i>👤</i> User</a>
+    </div>
+  </header>
+
+  <!-- Pomodoro Timer -->
+  <h2 class="focus-heading">FOCUS MODE</h2>
+
+  <div class="pomodoro-container">
+    <div class="timer-circle">
+      <div class="time-display">
+        <input type="number" id="hours" min="0" max="99" value="01"> :
+        <input type="number" id="minutes" min="0" max="59" value="30"> :
+        <input type="number" id="seconds" min="0" max="59" value="00">
+      </div>
+    </div>
+    
+    <div class="timer-buttons">
+      <button id="startBtn">Start</button>
+      <button id="stopBtn">Stop</button>
+    </div>
+    <div id="congratulations" class="congratulations-message">
+      🎉 Hooray! You've focused really great! You earned the Focus Master badge!
+    </div>
+    <div id="breakMessage" class="break-message">
+      Oh no, you couldn't focus properly. Take a break!!
+    </div>
+    <div class="character">
+      <img src="7994192a-a019-4d64-8a0d-5041c6e081da.png" alt="Character Image" />
+    </div>
+  </div>
+
+  <script>
+    let timer;
+    let isRunning = false;
+
+    const startBtn = document.getElementById("startBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const hoursInput = document.getElementById("hours");
+    const minutesInput = document.getElementById("minutes");
+    const secondsInput = document.getElementById("seconds");
+    const congratulationsMessage = document.getElementById("congratulations");
+    const breakMessage = document.getElementById("breakMessage");
+    const character = document.querySelector(".character img");
+
+    startBtn.addEventListener("click", startTimer);
+    stopBtn.addEventListener("click", stopTimer);
+
+    function startTimer() {
+      if (isRunning) return;
+
+      isRunning = true;
+      const hours = parseInt(hoursInput.value, 10);
+      const minutes = parseInt(minutesInput.value, 10);
+      const seconds = parseInt(secondsInput.value, 10);
+
+      let totalTimeInSeconds = hours * 3600 + minutes * 60 + seconds;
+
+      timer = setInterval(() => {
+        totalTimeInSeconds--;
+        const h = Math.floor(totalTimeInSeconds / 3600);
+        const m = Math.floor((totalTimeInSeconds % 3600) / 60);
+        const s = totalTimeInSeconds % 60;
+
+        hoursInput.value = String(h).padStart(2, "0");
+        minutesInput.value = String(m).padStart(2, "0");
+        secondsInput.value = String(s).padStart(2, "0");
+
+        if (totalTimeInSeconds <= 0) {
+          clearInterval(timer);
+          isRunning = false;
+          congratulationsMessage.style.display = "block";
+        }
+      }, 1000);
+
+      // Start animation when the timer starts
+      document.querySelector('.timer-circle').classList.add('pulse');
+    }
+
+    function stopTimer() {
+      clearInterval(timer);
+      isRunning = false;
+      congratulationsMessage.style.display = "none";
+      breakMessage.style.display = "block";
+      
+      // Stop animation when timer is stopped
+      document.querySelector('.timer-circle').classList.remove('pulse');
+    }
+
+    function toggleDropdown() {
+      const dropdownMenu = document.getElementById("dropdownMenu");
+      dropdownMenu.style.display = dropdownMenu.style.display === "block" ? "none" : "block";
+    }
+  </script>
+</body>
+</html>

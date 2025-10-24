@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Schedule</title>
+  <link rel="stylesheet" href="characterinsmartsched.css" /> <!-- External CSS for the character -->
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #FFE1B7;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      padding: 16px 24px;
+      background-color: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+
+    header img {
+      height: 50px;
+      cursor: pointer;
+    }
+
+    header h1 {
+      margin-left: 15px;
+      font-size: 2rem;
+      color: #333;
+    }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 80px;
+      left: 0;
+      background-color: white;
+      width: 250px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      z-index: 999;
+    }
+
+    .dropdown a {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
+      text-decoration: none;
+      color: #333;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .dropdown a:hover {
+      background-color: #f2f2f2;
+    }
+
+    .dropdown a i {
+      margin-right: 10px;
+    }
+
+    .dropdown.show {
+      display: block;
+    }
+
+    .container {
+  padding: 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.box, .break-box {
+  width: 85%;               /* Consistent width */
+  max-width: 850px;         /* Fixed max width for uniformity */
+  min-height: 160px;        /* Ensures same height for all subject boxes */
+  box-sizing: border-box;
+}
+
+
+
+
+    .box {
+      background-color: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 100%;
+      margin: 10px 0;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: slideUp 0.5s ease-out forwards;
+      cursor: pointer;
+      text-align: center;
+      font-size: 1.2rem;
+    }
+
+    .box h3 {
+      margin-bottom: 10px;
+      font-size: 1.5rem;
+    }
+
+    .box p {
+      margin: 5px 0;
+      font-size: 1.1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: brown;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .box:hover {
+      transform: scale(1.05);
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .break-box {
+      background-color: #fff3cd;
+      border-radius: 10px;
+      padding: 20px;
+      font-size: 1.2rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 100%;
+      max-width: 100%;
+      margin-top: 20px;
+    }
+
+    @keyframes slideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .character-image {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 150px;
+      height: auto;
+      z-index: 999;
+      animation: floatIn 2s ease-out forwards;
+    }
+
+    @keyframes floatIn {
+      0% {
+        transform: translateY(150px); 
+        opacity: 0;
+      }
+      50% {
+        opacity: 0.7;
+        transform: translateY(-10px); 
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Skedula Logo" onclick="toggleDropdown()" />
+    <h1>Skedula</h1>
+    <div class="dropdown" id="dropdownMenu">
+      <a href="smartschedule.html"><i>📅</i> Smart Schedule</a>
+      <a href="todolist.html"><i>📝</i> To-Do List</a>
+      <a href="timetable.html"><i>📊</i> Time Table</a>
+      <a href="focusmode.html"><i>⏱️</i> Focus Mode</a>
+      <a href="user.html"><i>👤</i> User</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2>Generated Schedule</h2>
+
+    <!-- Subject buttons -->
+    <div id="subjectSchedule">
+      <div class="box" style="animation-delay: 0.3s;" onclick="window.location.href='sub1.html'">
+        <h3>Mathematics</h3>
+        <p>Topic: Advanced Calculus</p>
+        <p>Difficulty Level: 4/5</p>
+        <p>Scheduled Time: 6:00 PM - 8:00 PM</p>
+      </div>
+
+      <div class="break-box">
+        <p><strong>8:00 PM - 9:00 PM</strong></p>
+        <p>It's break time! Take a deep breath, relax, and recharge your mind. Don't waste time, budd, relax yourself for the best performance ahead!</p>
+      </div>
+
+      <div class="box" style="animation-delay: 0.6s;" onclick="window.location.href='sub3.html'">
+        <h3>Semiconductors</h3>
+        <p>Topic: PN Junction</p>
+        <p>Difficulty Level: 3/5</p>
+        <p>Scheduled Time: 9:00 PM - 10:00 PM</p>
+      </div>
+
+      <div class="break-box">
+        <p><strong>10:00 PM - 10:30 PM</strong></p>
+        <p>Another short break! Relax for a moment and get ready for the next task!</p>
+      </div>
+
+      <div class="box" style="animation-delay: 0.9s;" onclick="window.location.href='sub3.html'">
+        <h3>Chemistry</h3>
+        <p>Topic: Thermodynamics</p>
+        <p>Difficulty Level: 2/5</p>
+        <p>Scheduled Time: 10:30 PM - 12:00 AM</p>
+      </div>
+    </div>
+
+    <button class="btn" onclick="location.href='addsub.html'">Add More Subjects</button>
+  </div>
+
+  <!-- Character Image -->
+  <img src="hoorayskedula.jpg" alt="Character Animation" class="character-image">
+
+  <script>
+    function toggleDropdown() {
+      const dropdown = document.getElementById("dropdownMenu");
+      dropdown.classList.toggle("show");
+    }
+
+    window.onclick = function(e) {
+      if (!e.target.matches('img')) {
+        let dropdown = document.getElementById("dropdownMenu");
+        if (dropdown.classList.contains('show')) {
+          dropdown.classList.remove('show');
+        }
+      }
+    }
+
+    // Function to dynamically display subjects based on the input data from addsub.html
+    function displaySubjects() {
+      const subjects = JSON.parse(localStorage.getItem("subjects")) || [];
+      const subjectSchedule = document.getElementById("subjectSchedule");
+
+      subjects.forEach((subject, index) => {
+        const box = document.createElement("div");
+        box.classList.add("box");
+        box.style.animationDelay = `${(index + 1) * 0.3}s`;
+        box.onclick = function() {
+          window.location.href = `sub${subject.id}.html`;
+        };
+
+        box.innerHTML = `
+          <h3>${subject.subjectName}</h3>
+          <p>Topic: ${subject.topicName}</p>
+          <p>Difficulty Level: ${subject.difficultyLevel}</p>
+          <p>Scheduled Time: ${subject.time}</p>
+        `;
+        subjectSchedule.appendChild(box);
+      });
+    }
+
+    window.onload = displaySubjects;
+  </script>
+  
+  
+  <div class="floating-bot" onclick="location.href='chatbot.html'">
+    <p><strong>Skedula Bot</strong></p>
+  </div>
+<style>
+    .floating-bot {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  text-align: center;
+  z-index: 999;
+  cursor: pointer;
+  animation: floatBot 3s ease-in-out infinite;
+}
+
+
+
+
+.floating-bot:hover img {
+  transform: scale(1.1);
+}
+
+.floating-bot p {
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+  color: #5E291C;
+  background: #FFFBEB;
+  padding: 3px 6px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+@keyframes floatBot {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+</style>  
+</body>
+</html>

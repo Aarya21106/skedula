@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Subjects</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #FFE1B7;
+      text-align: center;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      padding: 16px 24px;
+      background-color: rgba(255,255,255,0.3);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      position: relative;
+    }
+    header img {
+      height: 50px;
+      cursor: pointer;
+    }
+    header h1 {
+      margin-left: 15px;
+      font-size: 2rem;
+      color: #333;
+    }
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 80px;
+      left: 0;
+      background-color: white;
+      width: 250px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      z-index: 999;
+    }
+    .dropdown a {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
+      text-decoration: none;
+      color: #333;
+      border-bottom: 1px solid #ddd;
+    }
+    .dropdown a:hover {
+      background-color: #f2f2f2;
+    }
+    .container {
+      margin-top: 80px;
+      padding: 20px;
+    }
+    .form-container {
+      background-color: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .form-container h2 {
+      margin-bottom: 20px;
+    }
+    .input-field {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .btn {
+      background-color: brown;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    .continue-btn {
+      background-color: green;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Skedula Logo" onclick="toggleDropdown()" />
+    <h1>Skedula</h1>
+    <div class="dropdown" id="dropdownMenu">
+      <a href="smartschedule.html"><i>📅</i> Smart Schedule</a>
+      <a href="todolist.html"><i>📝</i> To-Do List</a>
+      <a href="timetable.html"><i>📊</i> Time Table</a>
+      <a href="focusmode.html"><i>⏱️</i> Focus Mode</a>
+      <a href="user.html"><i>👤</i> User</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="form-container">
+      <h2>Add Subjects</h2>
+      <form id="addSubjectForm">
+        <input type="text" id="subjectName" class="input-field" placeholder="Enter Subject Name" required />
+        <input type="text" id="topicName" class="input-field" placeholder="Enter Topic Name" required />
+        
+        <label for="difficultyLevel" style="display:block; margin-top:10px;">Difficulty Level (1 to 5):</label>
+        <input type="number" id="difficultyLevel" class="input-field" min="1" max="5" required />
+
+        <button type="submit" class="btn">Add Subject</button>
+      </form>
+
+      <div id="subjectList" style="margin-top: 20px;">
+        <h3>Subjects Added:</h3>
+        <ul id="subjects"></ul>
+      </div>
+
+      <button class="btn continue-btn" onclick="location.href='smartschedule.html'">Continue to Smart Schedule</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleDropdown() {
+      document.getElementById("dropdownMenu").classList.toggle("show");
+    }
+
+    window.onclick = function(e) {
+      if (!e.target.matches('img')) {
+        let dropdown = document.getElementById("dropdownMenu");
+        if (dropdown.classList.contains('show')) {
+          dropdown.classList.remove('show');
+        }
+      }
+    }
+
+    const subjectList = [];
+    
+    // Add Subject functionality
+    document.getElementById("addSubjectForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const subjectName = document.getElementById("subjectName").value;
+      const topicName = document.getElementById("topicName").value;
+      const difficultyLevel = document.getElementById("difficultyLevel").value;
+
+      const subject = {
+        subjectName,
+        topicName,
+        difficultyLevel
+      };
+
+      // Add to the subject list
+      subjectList.push(subject);
+      
+      // Update displayed subjects
+      displaySubjects();
+
+      // Clear the form inputs
+      document.getElementById("subjectName").value = "";
+      document.getElementById("topicName").value = "";
+      document.getElementById("difficultyLevel").value = "";
+    });
+
+    // Function to display subjects in the list
+    function displaySubjects() {
+      const subjectsContainer = document.getElementById("subjects");
+      subjectsContainer.innerHTML = "";
+      
+      subjectList.forEach(subject => {
+        const li = document.createElement("li");
+        li.textContent = `${subject.subjectName} - ${subject.topicName} (Difficulty: ${subject.difficultyLevel})`;
+        subjectsContainer.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>

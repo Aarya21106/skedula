@@ -1,0 +1,26 @@
+/* Character Image Styling */
+.character-image {
+    position: fixed;
+    bottom: 20px; /* Distance from the bottom of the screen */
+    right: 20px;  /* Distance from the right edge */
+    width: 150px;
+    height: auto;
+    z-index: 999; /* Ensure it stays above other elements */
+    animation: floatIn 2s ease-out forwards; /* Animation for floating effect */
+  }
+  
+  @keyframes floatIn {
+    0% {
+      transform: translateY(150px); /* Start below the screen */
+      opacity: 0;
+    }
+    50% {
+      opacity: 0.7;
+      transform: translateY(-10px); /* Move up slightly */
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0); /* End at its normal position */
+    }
+  }
+  
